@@ -1,0 +1,59 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "set0",
+      "displayName": "Ninja+VS+vcpkg(Debug)",
+      "description": "在 VS 2022 环境下使用 Ninja 构建",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "D:/project/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "set1",
+      "displayName": "Ninja+VS+vcpkg(Release)",
+      "description": "在 VS 2022 环境下使用 Ninja 构建",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "D:/project/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "set2",
+      "displayName": "[vs-vs-vcpkg]",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "toolset": {
+        "value": "host=x64",
+        "strategy": "external"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "set2-release",
+      "displayName": "[vs-vs-vcpkg](Release)",
+      "configurePreset": "set2",
+      "configuration": "Release"
+    },
+    {
+      "name": "set2-debug",
+      "displayName": "[vs-vs-vcpkg](Debug)",
+      "configurePreset": "set2",
+      "configuration": "Debug"
+    }
+  ]
+}
