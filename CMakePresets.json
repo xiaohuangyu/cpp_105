@@ -4,7 +4,7 @@
     {
       "name": "set0",
       "displayName": "Ninja+VS+vcpkg(Debug)",
-      "description": "在 VS 2022 环境下使用 Ninja 构建",
+      "description": "在VS2022环境下使用Ninja构建",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
@@ -15,7 +15,7 @@
     {
       "name": "set1",
       "displayName": "Ninja+VS+vcpkg(Release)",
-      "description": "在 VS 2022 环境下使用 Ninja 构建",
+      "description": "在VS2022环境下使用Ninja构建",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
@@ -29,8 +29,7 @@
       "generator": "Visual Studio 17 2022",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
-        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_TOOLCHAIN_FILE": "D:/project/vcpkg/scripts/buildsystems/vcpkg.cmake"
       },
       "architecture": {
         "value": "x64",
